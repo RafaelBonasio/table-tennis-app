@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
@@ -47,6 +48,7 @@ import com.rafaelbonasio.tabletennisapp.core.MatchRules
 import com.rafaelbonasio.tabletennisapp.core.Player
 import com.rafaelbonasio.tabletennisapp.data.MatchRepository
 import com.rafaelbonasio.tabletennisapp.ui.FancyScaffold
+import com.rafaelbonasio.tabletennisapp.ui.FancyTopAppBar
 import com.rafaelbonasio.tabletennisapp.ui.LocalMinimumPadding
 import com.rafaelbonasio.tabletennisapp.ui.asymmetricBoundsTransform
 import com.rafaelbonasio.tabletennisapp.ui.hazeTint
@@ -68,6 +70,7 @@ fun HistoryTab(
     onStartMatch: (id: Uuid, player1: Player, player2: Player, rules: MatchRules) -> Unit,
     onNavigateToMatch: (Match) -> Unit,
     onDeleteMatches: (List<Match>) -> Unit,
+    onNavigateSettings: () -> Unit,
     paddingValues: PaddingValues
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -94,6 +97,30 @@ fun HistoryTab(
     with (sharedTransitionScope) {
         FancyScaffold(
             hazeState = hazeState,
+            topBar = {
+                FancyTopAppBar(
+                    title = {
+                        Text(stringResource(Res.string.scoreboard_title))
+                    },
+                    hazeState = hazeState,
+                    actions = {
+                        IconButton(
+                            onClick = onNavigateSettings,
+                            modifier = Modifier
+                                .sharedBounds(
+                                    rememberSharedContentState(SettingsSharedTransitionKey),
+                                    LocalNavAnimatedContentScope.current,
+                                    boundsTransform = asymmetricBoundsTransform,
+                                    clipInOverlayDuringTransition = OverlayClip(
+                                        rememberDisplayRoundedCornerShape()
+                                    )
+                                )
+                        ) {
+                            Icon(Icons.Default.Settings, contentDescription = stringResource(Res.string.settings_title))
+                        }
+                    }
+                )
+            },
             floatingActionButton = {
                 val color = MaterialTheme.colorScheme.primaryContainer
                 val hazeBlurStyle = remember(color) {
@@ -126,7 +153,7 @@ fun HistoryTab(
         ) { innerPaddingValues ->
             LazyColumn(
                 state = lazyListState,
-                contentPadding = paddingValues,
+                contentPadding = innerPaddingValues,
                 verticalArrangement = Arrangement.spacedBy(LocalMinimumPadding.current)
             ) {
                 items(sortedMatches) { match ->

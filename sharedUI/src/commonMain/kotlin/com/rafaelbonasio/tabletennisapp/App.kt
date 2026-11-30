@@ -53,8 +53,6 @@ fun App() {
                         val coroutineScope = rememberCoroutineScope()
 
                         RootScreen(
-                            this@SharedTransitionLayout,
-                            { backStack.add(SettingsNavKey) },
                             listOf(
                                 Tab(
                                     stringResource(Res.string.scoreboard_title),
@@ -80,6 +78,7 @@ fun App() {
                                                     historyViewModel.deleteMatches(matches)
                                                 }
                                             },
+                                            { backStack.add(SettingsNavKey) },
                                             paddingValues
                                         )
                                     }

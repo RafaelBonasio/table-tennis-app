@@ -292,8 +292,6 @@ fun ThemePreviewCard(theme: Theme, dynamicColor: Boolean, blurRadius: Dp, isSele
                 TableTennisAppTheme(theme, dynamicColor, blurRadius) {
                     SharedTransitionLayout {
                         RootScreen(
-                            this@SharedTransitionLayout,
-                            {},
                             listOf(
                                 getPlaceholderTab()
                             ) // TODO: Figure out mock data for rich display.
