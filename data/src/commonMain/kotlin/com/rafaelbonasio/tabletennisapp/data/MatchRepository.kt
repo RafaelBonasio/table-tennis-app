@@ -27,4 +27,8 @@ class MatchRepository(
 
         matchDao.upsertMatch(match.toEntity())
     }
+
+    suspend fun deleteMatches(matches: List<Match>) {
+        matchDao.deleteMatches(matches.map { match -> match.toEntity() })
+    }
 }

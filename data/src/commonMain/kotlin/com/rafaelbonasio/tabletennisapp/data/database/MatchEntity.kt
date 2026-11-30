@@ -1,6 +1,7 @@
 package com.rafaelbonasio.tabletennisapp.data.database
 
 import androidx.room3.Dao
+import androidx.room3.Delete
 import androidx.room3.Embedded
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
@@ -33,6 +34,9 @@ interface MatchDao {
 
     @Query("SELECT * FROM matches")
     fun getAllMatches(): Flow<List<MatchWithPlayers>>
+
+    @Delete
+    suspend fun deleteMatches(matches: List<MatchEntity>)
 }
 
 data class MatchWithPlayers(

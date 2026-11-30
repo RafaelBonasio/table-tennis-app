@@ -75,6 +75,11 @@ fun App() {
                                             { match ->
                                                 backStack.add(MatchNavKey(match.id))
                                             },
+                                            { matches ->
+                                                coroutineScope.launch {
+                                                    historyViewModel.deleteMatches(matches)
+                                                }
+                                            },
                                             paddingValues
                                         )
                                     }

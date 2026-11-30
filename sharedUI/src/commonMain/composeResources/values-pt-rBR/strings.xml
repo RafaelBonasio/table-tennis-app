@@ -7,6 +7,7 @@
     <string name="action_undo">Desfazer</string>
     <string name="action_redo">Refazer</string>
     <string name="action_finish">Finalizar</string>
+    <string name="action_delete">Apagar</string>
 
     <string name="settings_title">Configurações</string>
     <string name="settings_section_appearance">Aparência</string>

@@ -19,11 +19,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -60,7 +62,14 @@ import kotlin.random.Random
 import kotlin.uuid.Uuid
 
 @Composable
-fun HistoryTab(matches: List<Match>, sharedTransitionScope: SharedTransitionScope, onStartMatch: (id: Uuid, player1: Player, player2: Player, rules: MatchRules) -> Unit, onNavigateToMatch: (Match) -> Unit, paddingValues: PaddingValues) {
+fun HistoryTab(
+    matches: List<Match>,
+    sharedTransitionScope: SharedTransitionScope,
+    onStartMatch: (id: Uuid, player1: Player, player2: Player, rules: MatchRules) -> Unit,
+    onNavigateToMatch: (Match) -> Unit,
+    onDeleteMatches: (List<Match>) -> Unit,
+    paddingValues: PaddingValues
+) {
     var showDialog by remember { mutableStateOf(false) }
 
     var pendingMatchId by remember { mutableStateOf(Uuid.NIL) }
@@ -144,6 +153,10 @@ fun HistoryTab(matches: List<Match>, sharedTransitionScope: SharedTransitionScop
                                 .padding(LocalMinimumPadding.current),
                             horizontalArrangement = Arrangement.spacedBy(LocalMinimumPadding.current)
                         ) {
+                            IconButton({ onDeleteMatches(listOf(match)) }) {
+                                Icon(Icons.Default.Delete, stringResource(Res.string.action_delete))
+                            }
+
                             Column {
                                 Row {
                                     Text(
@@ -255,5 +268,9 @@ class HistoryViewModel(private val matchRepository: MatchRepository) : ViewModel
     suspend fun newMatch(id: Uuid, player1: Player, player2: Player, rules: MatchRules) {
         val match = Match(id, player1, player2, rules, Random.nextBoolean())
         matchRepository.saveMatch(match)
+    }
+
+    suspend fun deleteMatches(matches: List<Match>) {
+        matchRepository.deleteMatches(matches)
     }
 }
