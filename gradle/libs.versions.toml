@@ -1,5 +1,6 @@
 [versions]
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 agp = "9.5.0"
 haze = "2.1.0"
 lifecycleViewmodelCompose = "2.11.0"
@@ -21,7 +22,6 @@ tilesTooling = "1.6.2"
 tilesToolingPreview = "1.6.2"
 watchfaceComplicationsDataSourceKtx = "1.3.0"
 navigation3Ui = "1.2.0"
-material3 = "1.9.0"
 materialIconsCore = "1.7.3"
 datastore = "1.3.0"
 kotlinx-serialization = "1.12.0"
@@ -30,7 +30,7 @@ koin-plugin = "1.2.1"
 room3 = "3.1.0-alpha03" # TODO: Temporarily using alpha for the built-in kotlin.uuid.Uuid type converter.
 sqlite = "2.7.1"
 ksp = "2.3.13"
-composeMultiplatform = "1.12.2"
+composeMultiplatform = "1.13.0-rc01"
 
 [libraries]
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
@@ -42,7 +42,7 @@ androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
 compose-ui = { group = "org.jetbrains.compose.ui", name = "ui", version.ref = "composeMultiplatform" }
 compose-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "composeMultiplatform" }
 androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
-compose-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "material3" }
+compose-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "composeMultiplatform" }
 play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
 androidx-wear-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "composeMaterial3" }
 androidx-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation", version.ref = "composeFoundation" }

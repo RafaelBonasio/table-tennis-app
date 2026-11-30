@@ -9,7 +9,11 @@ plugins {
 kotlin {
     android {
         namespace = "com.rafaelbonasio.tabletennisapp.core"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
     }
 
     @OptIn(ExperimentalWasmDsl::class)
