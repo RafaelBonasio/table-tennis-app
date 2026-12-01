@@ -46,16 +46,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.rafaelbonasio.tabletennisapp.ui.screens.AboutSharedTransitionKey
 import com.rafaelbonasio.tabletennisapp.ui.FancyScaffold
 import com.rafaelbonasio.tabletennisapp.ui.FancyTopAppBar
 import com.rafaelbonasio.tabletennisapp.ui.LocalMinimumPadding
 import com.rafaelbonasio.tabletennisapp.ui.asymmetricBoundsTransform
 import com.rafaelbonasio.tabletennisapp.ui.rememberDisplayRoundedCornerShape
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutSharedTransitionKey
 import com.rafaelbonasio.tabletennisapp.ui.theme.TableTennisAppTheme
 import com.rafaelbonasio.tabletennisapp.ui.theme.Theme
 import dev.chrisbanes.haze.rememberHazeState
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -70,7 +69,7 @@ data object SettingsNavKey : NavKey
 class SettingsViewModel(
     private val dataStore: DataStore<Preferences>
 ) : ViewModel() {
-    val uiState = dataStore.data.stateIn(scope = viewModelScope, started = SharingStarted.WhileSubscribed(), initialValue = Preferences())
+    val uiState = dataStore.data.stateIn(scope = viewModelScope, started = Configuration.defaultSharingStarted, initialValue = Preferences())
 
     fun updateTheme(theme: Theme) {
         viewModelScope.launch {

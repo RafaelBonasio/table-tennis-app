@@ -57,7 +57,6 @@ import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.rememberHazeState
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
@@ -290,7 +289,7 @@ fun HistoryTab(
 
 class HistoryViewModel(private val matchRepository: MatchRepository) : ViewModel() {
     val matches = matchRepository.matches
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(viewModelScope, Configuration.defaultSharingStarted, emptyList())
 
     suspend fun newMatch(id: Uuid, player1: Player, player2: Player, rules: MatchRules) {
         val match = Match(id, player1, player2, rules, Random.nextBoolean())

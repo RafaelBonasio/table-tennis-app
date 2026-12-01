@@ -3,6 +3,7 @@ package com.rafaelbonasio.tabletennisapp
 import com.rafaelbonasio.tabletennisapp.model.AppInfo
 import com.rafaelbonasio.tabletennisapp.model.Author
 import com.rafaelbonasio.tabletennisapp.model.VersionInfo
+import kotlinx.coroutines.flow.SharingStarted
 
 object Configuration {
     const val REPO_OWNER_URL = "https://github.com/RafaelBonasio"
@@ -19,4 +20,6 @@ object Configuration {
             Author("Rafael Bonasio", REPO_OWNER_URL)
         )
     )
+
+    val defaultSharingStarted = SharingStarted.WhileSubscribed(5_000)
 }

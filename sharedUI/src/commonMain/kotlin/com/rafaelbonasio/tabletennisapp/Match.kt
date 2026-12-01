@@ -43,7 +43,6 @@ import com.rafaelbonasio.tabletennisapp.ui.FancyTopAppBar
 import com.rafaelbonasio.tabletennisapp.ui.asymmetricBoundsTransform
 import com.rafaelbonasio.tabletennisapp.ui.rememberDisplayRoundedCornerShape
 import dev.chrisbanes.haze.rememberHazeState
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -262,7 +261,7 @@ class MatchViewModel(private val matchRepository: MatchRepository, matchId: Uuid
             match.player1.name,
             match.player2.name
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), MatchUiState(matchId))
+    }.stateIn(viewModelScope, Configuration.defaultSharingStarted, MatchUiState(matchId))
 
     fun addEvent(event: MatchEvent) {
         viewModelScope.launch {
