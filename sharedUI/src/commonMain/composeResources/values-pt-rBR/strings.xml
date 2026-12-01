@@ -24,5 +24,11 @@
     <string name="match_title">Partida</string>
     <string name="match_in_progress">EM ANDAMENTO</string>
 
+    <string name="about_title">Sobre</string>
+    <plurals name="about_authors">
+        <item quantity="one">Autor</item>
+        <item quantity="other">Autores</item>
+    </plurals>
+
     <string name="placeholder_page_text">Eventualmente…</string>
 </resources>

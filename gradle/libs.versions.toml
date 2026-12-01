@@ -2,6 +2,7 @@
 android-compileSdk = "37"
 android-compileSdkMinor = "2"
 agp = "9.5.0"
+buildkonfig = "0.24.1"
 haze = "2.1.0"
 lifecycleViewmodelCompose = "2.11.0"
 activityCompose = "1.13.0"
@@ -72,6 +73,7 @@ compose-components-resources = { module = "org.jetbrains.compose.components:comp
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 koin-compiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koin-plugin" }

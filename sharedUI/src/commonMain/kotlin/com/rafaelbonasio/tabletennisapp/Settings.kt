@@ -20,8 +20,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RadioButton
@@ -44,6 +46,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutSharedTransitionKey
 import com.rafaelbonasio.tabletennisapp.ui.FancyScaffold
 import com.rafaelbonasio.tabletennisapp.ui.FancyTopAppBar
 import com.rafaelbonasio.tabletennisapp.ui.LocalMinimumPadding
@@ -145,6 +148,7 @@ fun SettingsScreen(
     state: Preferences,
     sharedTransitionScope: SharedTransitionScope,
     onNavigateBack: () -> Unit,
+    onNavigateToAbout: () -> Unit,
     onUpdateTheme: (Theme) -> Unit,
     onUpdateDynamicColor: (Boolean) -> Unit,
     onUpdateBlurRadius: (Float) -> Unit
@@ -168,6 +172,19 @@ fun SettingsScreen(
                     hazeState = hazeState,
                     navigationIcon = {
                         BackButton(onNavigateBack)
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = onNavigateToAbout,
+                            modifier = Modifier.sharedBounds(
+                                rememberSharedContentState(AboutSharedTransitionKey),
+                                LocalNavAnimatedContentScope.current,
+                                boundsTransform = asymmetricBoundsTransform,
+                                clipInOverlayDuringTransition = OverlayClip(rememberDisplayRoundedCornerShape())
+                            )
+                        ) {
+                            Icon(Icons.Default.Info, stringResource(Res.string.about_title))
+                        }
                     }
                 )
             }

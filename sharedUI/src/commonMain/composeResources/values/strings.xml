@@ -23,6 +23,12 @@
     <string name="match_title">Match</string>
     <string name="match_in_progress">IN PROGRESS</string>
 
+    <string name="about_title">About</string>
+    <plurals name="about_authors">
+        <item quantity="one">Author</item>
+        <item quantity="other">Authors</item>
+    </plurals>
+
     <string name="placeholder_page_title" translatable="false">?</string>
     <string name="placeholder_page_text">Eventually…</string>
 </resources>

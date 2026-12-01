@@ -17,6 +17,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.rafaelbonasio.tabletennisapp.core.MatchEvent
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutNavKey
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutScreen
 import com.rafaelbonasio.tabletennisapp.ui.noneTransitionSpec
 import com.rafaelbonasio.tabletennisapp.ui.theme.TableTennisAppTheme
 import kotlinx.coroutines.launch
@@ -33,6 +35,7 @@ val navigationConfiguration = SavedStateConfiguration {
             subclass(RootNavKey::class)
             subclass(SettingsNavKey::class)
             subclass(MatchNavKey::class)
+            subclass(AboutNavKey::class)
         }
     }
 }
@@ -97,6 +100,7 @@ fun App() {
                             uiState,
                             this@SharedTransitionLayout,
                             { backStack.removeLastOrNull() },
+                            { backStack.add(AboutNavKey) },
                             settingsViewModel::updateTheme,
                             settingsViewModel::updateDynamicColor,
                             settingsViewModel::updateBlurRadius
@@ -118,6 +122,14 @@ fun App() {
                                 backStack.removeLastOrNull()
                             },
                             matchViewModel::addEvent
+                        )
+                    }
+
+                    entry<AboutNavKey> {
+                        AboutScreen(
+                            Configuration.appInfo,
+                            this@SharedTransitionLayout,
+                            backStack::removeLastOrNull
                         )
                     }
                 },

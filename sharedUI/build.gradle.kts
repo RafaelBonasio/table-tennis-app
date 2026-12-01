@@ -1,3 +1,4 @@
+import com.codingfeline.buildkonfig.compiler.FieldSpec
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
@@ -7,6 +8,8 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.buildkonfig)
+    id("git-revision")
 }
 
 kotlin {
@@ -54,6 +57,14 @@ kotlin {
             implementation(libs.androidx.datastore.core.okio)
             implementation(libs.androidx.sqlite.web)
         }
+    }
+}
+
+buildkonfig {
+    packageName = "com.rafaelbonasio.tabletennisapp"
+
+    defaultConfigs {
+        buildConfigField(FieldSpec.Type.STRING, "GIT_REVISION", gitRevision.get())
     }
 }
 
