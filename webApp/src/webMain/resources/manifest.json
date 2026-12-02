@@ -1,0 +1,12 @@
+{
+  "name": "Table Tennis App",
+  "start_url": "index.html",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "loading.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
