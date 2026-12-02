@@ -1,0 +1,10 @@
+{
+  "uniqueId": "sqlite-web-worker-test Reference Worker",
+  "developers": [
+    {
+      "name": "The Android Open Source Project"
+    }
+  ],
+  "licenses": ["Apache-2.0"],
+  "website": "https://android.googlesource.com/platform/frameworks/support/+/androidx-main/sqlite/sqlite-web-worker-test/web-worker/worker.js"
+}

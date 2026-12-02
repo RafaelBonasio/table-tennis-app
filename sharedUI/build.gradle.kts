@@ -37,6 +37,8 @@ kotlin {
             implementation(project(":core"))
             implementation(project(":data"))
 
+            implementation(libs.aboutlibraries.compose)
+            implementation(libs.aboutlibraries.core)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material.icons.core)
             implementation(libs.compose.material3)

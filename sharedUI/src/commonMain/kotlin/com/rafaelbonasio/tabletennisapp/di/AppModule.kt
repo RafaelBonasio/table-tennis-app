@@ -7,6 +7,7 @@ import com.rafaelbonasio.tabletennisapp.data.MatchRepository
 import com.rafaelbonasio.tabletennisapp.data.database.MatchDao
 import com.rafaelbonasio.tabletennisapp.data.database.PlayerDao
 import com.rafaelbonasio.tabletennisapp.data.database.TableTennisAppDatabase
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -36,4 +37,5 @@ val appModule = module {
             matchId
         )
     }
+    viewModel<AboutViewModel>()
 }

@@ -29,6 +29,7 @@
         <item quantity="one">Autor</item>
         <item quantity="other">Autores</item>
     </plurals>
+    <string name="about_licenses">Licenças</string>
 
     <string name="placeholder_page_text">Eventualmente…</string>
 </resources>

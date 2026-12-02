@@ -17,9 +17,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.rafaelbonasio.tabletennisapp.core.MatchEvent
+import com.rafaelbonasio.tabletennisapp.ui.noneTransitionSpec
 import com.rafaelbonasio.tabletennisapp.ui.screens.AboutNavKey
 import com.rafaelbonasio.tabletennisapp.ui.screens.AboutScreen
-import com.rafaelbonasio.tabletennisapp.ui.noneTransitionSpec
+import com.rafaelbonasio.tabletennisapp.ui.screens.AboutViewModel
 import com.rafaelbonasio.tabletennisapp.ui.theme.TableTennisAppTheme
 import kotlinx.coroutines.launch
 import kotlinx.serialization.modules.SerializersModule
@@ -126,8 +127,12 @@ fun App() {
                     }
 
                     entry<AboutNavKey> {
+                        val viewModel: AboutViewModel = koinViewModel()
+                        val libraries by viewModel.libraries.collectAsStateWithLifecycle()
+
                         AboutScreen(
                             Configuration.appInfo,
+                            libraries,
                             this@SharedTransitionLayout,
                             backStack::removeLastOrNull
                         )
