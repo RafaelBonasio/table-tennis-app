@@ -9,6 +9,13 @@ plugins {
     id("aboutlibraries-conventions")
 }
 
+val copyCoiServiceWorker = tasks.register<Copy>("copyCoiServiceWorker") {
+    dependsOn(":kotlinWasmNpmInstall")
+
+    from(rootProject.layout.buildDirectory.file("wasm/node_modules/coi-serviceworker/coi-serviceworker.min.js"))
+    into(layout.buildDirectory.dir("copyCoiServiceWorker"))
+}
+
 kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
@@ -26,6 +33,11 @@ kotlin {
             implementation(libs.koin.core)
 
             implementation(npm("sqlite-worker", layout.projectDirectory.dir("sqlite-worker").asFile))
+            implementation(npm("coi-serviceworker", "0.1.7"))
+        }
+
+        webMain {
+            resources.srcDir(copyCoiServiceWorker.map { it.destinationDir })
         }
     }
 }
@@ -55,6 +67,10 @@ compose.resources {
 aboutLibraries {
     collect {
         configPath = file("./aboutlibraries-config")
+    }
+
+    license {
+        allowedLicensesMap = mapOf("MIT" to listOf("coi-serviceworker"))
     }
 
     export {

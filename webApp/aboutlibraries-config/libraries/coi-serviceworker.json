@@ -1,0 +1,11 @@
+{
+  "uniqueId": "coi-serviceworker",
+  "artifactVersion": "0.1.7",
+  "developers": [
+    {
+      "name": "Guido Zuidhof"
+    }
+  ],
+  "licenses": ["MIT-coi-serviceworker"],
+  "website": "https://github.com/gzuidhof/coi-serviceworker"
+}
